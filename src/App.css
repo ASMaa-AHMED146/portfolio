@@ -1,0 +1,199 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* الوضع النهاري - Light Mode Defaults */
+  --background: #ffffff;
+  --foreground: #000000;
+  --card: #f0f0f0;
+  --card-foreground: #000000;
+  --popover: #f0f0f0;
+  --popover-foreground: #000000;
+  --primary: #ffd700;
+  --primary-foreground: #000000;
+  --secondary: #e0e0e0;
+  --secondary-foreground: #000000;
+  --muted: #f8f8f8;
+  --muted-foreground: #555555;
+  --accent: #ffb000;
+  --accent-foreground: #000000;
+  --destructive: #ef4444;
+  --destructive-foreground: #ffffff;
+  --border: #cccccc;
+  --input: #e0e0e0;
+  --ring: rgba(255, 215, 0, 0.3);
+  --chart-1: #ffd700;
+  --chart-2: #ffb000;
+  --chart-3: #ff8c00;
+  --chart-4: #ffa500;
+  --chart-5: #ffdf00;
+  --radius: 0.5rem;
+  --sidebar: #ffffff;
+  --sidebar-foreground: #000000;
+  --sidebar-primary: #e0e0e0;
+  --sidebar-primary-foreground: #000000;
+  --sidebar-accent: #ffd700;
+  --sidebar-accent-foreground: #000000;
+  --sidebar-border: #cccccc;
+  --sidebar-ring: rgba(255, 215, 0, 0.3);
+}
+
+.dark {
+  /* الوضع الليلي - Dark Mode Colors */
+  --background: #0d1117;
+  --foreground: #ffffff;
+  --card: #161b22;
+  --card-foreground: #ffffff;
+  --popover: #161b22;
+  --popover-foreground: #ffffff;
+  --primary: #58a6ff;
+  --primary-foreground: #ffffff;
+  --secondary: #21262d;
+  --secondary-foreground: #ffffff;
+  --muted: #30363d;
+  --muted-foreground: #c9d1d9;
+  --accent: #ffb000;
+  --accent-foreground: #000000;
+  --destructive: #dc2626;
+  --destructive-foreground: #ffffff;
+  --border: #38424d;
+  --input: #21262d;
+  --ring: rgba(201, 209, 217, 0.3);
+  --chart-1: #58a6ff;
+  --chart-2: #ffb000;
+  --chart-3: #ff8c00;
+  --chart-4: #ffa500;
+  --chart-5: #ffdf00;
+  --sidebar: #161b22;
+  --sidebar-foreground: #ffffff;
+  --sidebar-primary: #58a6ff;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #21262d;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: #38424d;
+  --sidebar-ring: rgba(201, 209, 217, 0.3);
+}
+
+@theme inline {
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+    outline-color: var(--ring);
+  }
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+  }
+  
+  /* تم إزالة هذا الكلاس لأنه كان يسبب المشكلة */
+  /* .dark-stars-bg {
+    background: radial-gradient(ellipse at bottom, #1B2735 0%, #090A0F 100%);
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -2;
+  } */
+}
+
+/* Added gold glow animation for skills showcase */
+@keyframes goldGlow {
+  0%,
+  100% {
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 40px rgba(255, 215, 0, 0.6), 0 0 60px rgba(255, 215, 0, 0.4);
+  }
+}
+
+.gold-glow {
+  animation: goldGlow 2s ease-in-out infinite;
+}
+
+@keyframes skillsShowcase {
+  0% {
+    transform: scale(1) rotate(0deg);
+  }
+  25% {
+    transform: scale(1.1) rotate(5deg);
+  }
+  50% {
+    transform: scale(1.2) rotate(0deg);
+  }
+  75% {
+    transform: scale(1.1) rotate(-5deg);
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+.skills-showcase {
+  animation: skillsShowcase 3s ease-in-out infinite;
+}
+
+/* Added shooting star animation */
+@keyframes shootingStar {
+  0% {
+    transform: translateX(-100vw) translateY(0) rotate(45deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(100vw) translateY(-50vh) rotate(45deg);
+    opacity: 0;
+  }
+}
+
+.animate-shooting-star {
+  animation: shootingStar 8s linear infinite;
+}
